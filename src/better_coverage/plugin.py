@@ -479,7 +479,7 @@ def table_header(max_name_cols: int, missing_width: int) -> str:
     return DELIM.join(elements) + " "
 
 
-def is_full(metrics: CoverageSummary) -> Optional[bool]:
+def is_full(metrics: CoverageSummary) -> bool:
     """Check if coverage is 100%.
 
     Args:
