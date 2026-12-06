@@ -584,7 +584,7 @@ def table_row(
     return DELIM.join(elements) + " "
 
 
-class TextReport:
+class TextReport(Renderable):
     """Istanbul-style text coverage report generator.
 
     Matches Istanbul's TextReport class behavior exactly.
