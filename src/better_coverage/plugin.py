@@ -443,7 +443,7 @@ def find_width(
     return last[0]
 
 
-def make_line(name_width: int, missing_width: int) -> str:
+def make_line(name_width: int, missing_width: int = MISSING_COL) -> str:
     """Create a horizontal separator line.
 
     Args:
