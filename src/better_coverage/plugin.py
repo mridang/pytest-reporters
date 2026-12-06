@@ -28,7 +28,7 @@ import os
 import shutil
 from enum import Enum
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, Generic, List, Optional, Tuple, TypeVar
 
 import pytest
 
@@ -45,6 +45,17 @@ class Watermark(Enum):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
+
+
+T = TypeVar("T")
+
+
+class Pair(Generic[T]):
+    """Two values of one type."""
+
+    def __init__(self, first: T) -> None:
+        """Hold the first value."""
+        self.first: T = first
 
 
 @dataclass
