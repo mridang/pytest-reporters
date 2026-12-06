@@ -58,6 +58,14 @@ class Pair(Generic[T]):
         self.first: T = first
 
 
+class Printable:
+    """Something that can describe itself."""
+
+    def describe(self) -> str:
+        """Describe the object."""
+        return ""
+
+
 @dataclass
 class MetricData:
     """Coverage metric data structure.
