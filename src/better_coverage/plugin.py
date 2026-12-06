@@ -91,7 +91,7 @@ class MetricData:
         pct: Coverage percentage (0-100)
     """
 
-    total: int
+    total: Union[int, float]
     covered: int
     pct: float
     unit: str = ""
