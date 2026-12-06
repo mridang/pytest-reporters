@@ -67,7 +67,7 @@ class Printable:
 
 
 @dataclass
-class MetricData(Printable):
+class MetricData:
     """Coverage metric data structure.
 
     Matches Istanbul's metric format: {total, covered, skipped, pct}
