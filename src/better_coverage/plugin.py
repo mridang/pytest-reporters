@@ -46,6 +46,7 @@ class Watermark(Enum):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
+    UNKNOWN = "unknown"
 
 
 T = TypeVar("T", bound=float)
