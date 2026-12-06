@@ -29,7 +29,7 @@ from abc import ABC, abstractmethod
 import shutil
 from enum import Enum
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, Generic, List, Optional, Tuple, TypeVar
+from typing import Any, Callable, Dict, Generic, List, Optional, Tuple, TypeVar, Union
 
 import pytest
 
@@ -510,7 +510,7 @@ def class_for_percent(value: float, bands: Tuple[int, int]) -> str:
         return "low"
 
 
-def colorize(text: str, clazz: str) -> str:
+def colorize(text: Union[str, bytes], clazz: str) -> str:
     """Apply ANSI color codes to text.
 
     Args:
