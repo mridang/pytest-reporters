@@ -26,6 +26,7 @@ Usage:
 
 import os
 import shutil
+from enum import Enum
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -36,6 +37,14 @@ PCT_COLS: int = 7
 MISSING_COL: int = 17
 TAB_SIZE: int = 1
 DELIM: str = " | "
+
+
+class Watermark(Enum):
+    """Colour band for a coverage percentage."""
+
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
 
 
 @dataclass
