@@ -670,10 +670,6 @@ class TextReport:
         """Print footer line."""
         self.lines.append(make_line(self.name_width, self.missing_width))
 
-    def render(self) -> str:
-        """Render the report as text."""
-        return "\n".join(self.lines)
-
     def execute(self, root: CoverageNode) -> str:
         """Generate the complete coverage report.
 
