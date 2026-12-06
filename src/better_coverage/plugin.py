@@ -59,7 +59,7 @@ class Pair(Generic[T]):
         self.first: T = first
 
 
-class Printable:
+class Printable(ABC):
     """Something that can describe itself."""
 
     @staticmethod
