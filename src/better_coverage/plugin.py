@@ -44,7 +44,7 @@ class Watermark(Enum):
     """Colour band for a coverage percentage."""
 
     LOW = "low"
-    HIGH = "high"
+    HIGH = "good"
     UNKNOWN = "unknown"
 
 
