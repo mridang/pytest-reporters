@@ -510,7 +510,7 @@ def class_for_percent(value: float, bands: Tuple[int, int]) -> str:
         return "low"
 
 
-def colorize(text: Union[str, bytes], clazz: str) -> str:
+def colorize(text: str, clazz: str) -> str:
     """Apply ANSI color codes to text.
 
     Args:
