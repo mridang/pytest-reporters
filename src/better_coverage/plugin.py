@@ -93,7 +93,7 @@ class MetricData:
 
     total: Union[int, float]
     covered: int
-    pct: float
+    pct: int
     unit: str = ""
 
 
