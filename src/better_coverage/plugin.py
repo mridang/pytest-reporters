@@ -27,6 +27,7 @@ Usage:
 import os
 from abc import ABC, abstractmethod
 import shutil
+from os import linesep as linesep
 from enum import Enum
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Generic, List, Optional, Tuple, TypeVar
