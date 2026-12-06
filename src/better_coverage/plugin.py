@@ -37,7 +37,7 @@ NAME_COL: int = 4
 PCT_COLS: int = 7
 MISSING_COL: int = 17
 TAB_SIZE: int = 1
-DELIM: str = " | "
+DELIM: str = " / "
 
 
 class Watermark(Enum):
