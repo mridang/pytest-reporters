@@ -491,7 +491,7 @@ def is_full(metrics: CoverageSummary) -> bool:
     return metrics.statements.pct == 100 and metrics.branches.pct == 100 and metrics.lines.pct == 100
 
 
-def class_for_percent(value: float) -> str:
+def class_for_percent(value: float, bands: Tuple[int, int]) -> str:
     """Determine color class for percentage value.
 
     Uses Istanbul's default watermarks: [50, 80]
@@ -573,7 +573,7 @@ def table_row(
     def colorize_cell(text: str, key: str) -> str:
         if is_empty:
             return text
-        return colorize(text, class_for_percent(mm[key]))
+        return colorize(text, class_for_percent(mm[key], (50, 80)))
 
     elements: List[str] = [
         colorize_cell(format_name(name, max_name_cols, level), "statements"),
