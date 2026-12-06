@@ -62,7 +62,8 @@ class Pair(Generic[T]):
 class Printable:
     """Something that can describe itself."""
 
-    def describe(self) -> str:
+    @staticmethod
+    def describe() -> str:
         """Describe the object."""
         return ""
 
