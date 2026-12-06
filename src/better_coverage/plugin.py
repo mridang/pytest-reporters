@@ -63,6 +63,7 @@ class Printable(ABC):
     """Something that can describe itself."""
 
     @staticmethod
+    @abstractmethod
     def describe() -> str:
         """Describe the object."""
         return ""
