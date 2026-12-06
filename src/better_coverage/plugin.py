@@ -246,7 +246,7 @@ def padding(num: int, ch: str = " ") -> str:
     return ch * num
 
 
-def fill(text: Any, width: int, right: bool = False, tabs: int = 0) -> str:
+def fill(text: Any, width: int, right: bool = False, tabs: int = 0, clip: bool = False) -> str:
     """Fill text to a specified width with padding.
 
     Matches Istanbul's fill() function exactly, including truncation logic.
