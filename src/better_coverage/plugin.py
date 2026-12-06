@@ -25,6 +25,7 @@ Usage:
 """
 
 import os
+from abc import ABC, abstractmethod
 import shutil
 from enum import Enum
 from dataclasses import dataclass
@@ -64,6 +65,14 @@ class Printable:
     def describe(self) -> str:
         """Describe the object."""
         return ""
+
+
+class Renderable(ABC):
+    """Something that renders itself to text."""
+
+    @abstractmethod
+    def render(self) -> str:
+        """Render to text."""
 
 
 @dataclass
