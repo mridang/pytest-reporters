@@ -233,7 +233,7 @@ class CoverageNode:
                 child.visit(visitor)
 
 
-def padding(num: int, ch: str = " ") -> str:
+def padding(count: int, ch: str = " ") -> str:
     """Generate padding string.
 
     Args:
@@ -243,7 +243,7 @@ def padding(num: int, ch: str = " ") -> str:
     Returns:
         String of repeated characters
     """
-    return ch * num
+    return ch * count
 
 
 def fill(text: Any, width: int, right: bool = False, tabs: int = 0, clip: bool = False) -> str:
