@@ -78,7 +78,7 @@ class Renderable(ABC):
         """Render to text."""
 
 
-@dataclass
+@dataclass(frozen=True)
 class MetricData:
     """Coverage metric data structure.
 
