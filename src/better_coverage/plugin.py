@@ -666,7 +666,7 @@ class TextReport:
         """
         self.on_summary(node)
 
-    def on_end(self) -> None:
+    def _on_end(self) -> None:
         """Print footer line."""
         self.lines.append(make_line(self.name_width, self.missing_width))
 
@@ -685,7 +685,7 @@ class TextReport:
         """
         self.on_start(root)
         root.visit(self)
-        self.on_end()
+        self._on_end()
         return "\n".join(self.lines)
 
 
