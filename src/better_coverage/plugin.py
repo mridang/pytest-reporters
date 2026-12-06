@@ -93,7 +93,6 @@ class MetricData:
 
     total: int
     covered: int
-    skipped: int
     pct: float
     unit: str = ""
 
@@ -185,9 +184,9 @@ class CoverageNode:
             pct: float = (covered / total * 100) if total > 0 else 100.0
 
             return CoverageSummary(
-                statements=MetricData(total=total, covered=covered, skipped=0, pct=pct),
-                branches=MetricData(total=0, covered=0, skipped=0, pct=0),
-                lines=MetricData(total=total, covered=covered, skipped=0, pct=pct),
+                statements=MetricData(total=total, covered=covered, pct=pct),
+                branches=MetricData(total=0, covered=0, pct=0),
+                lines=MetricData(total=total, covered=covered, pct=pct),
             )
         else:
             total_stmts: int = 0
@@ -206,9 +205,9 @@ class CoverageNode:
             line_pct: float = (covered_lines / total_lines * 100) if total_lines > 0 else 0
 
             return CoverageSummary(
-                statements=MetricData(total=total_stmts, covered=covered_stmts, skipped=0, pct=stmt_pct),
-                branches=MetricData(total=0, covered=0, skipped=0, pct=0),
-                lines=MetricData(total=total_lines, covered=covered_lines, skipped=0, pct=line_pct),
+                statements=MetricData(total=total_stmts, covered=covered_stmts, pct=stmt_pct),
+                branches=MetricData(total=0, covered=0, pct=0),
+                lines=MetricData(total=total_lines, covered=covered_lines, pct=line_pct),
             )
 
     def get_file_coverage(self) -> Optional[Tuple[str, List[int], List[int], List[int], str]]:
