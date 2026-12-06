@@ -296,7 +296,7 @@ def format_name(name: str, max_cols: int, level: int) -> str:
     return fill(name, max_cols, False, level)
 
 
-def format_pct(pct: Any, width: int = PCT_COLS) -> str:
+def format_percent(pct: Any, width: int = PCT_COLS) -> str:
     """Format percentage value, right-aligned.
 
     Args:
@@ -471,9 +471,9 @@ def table_header(max_name_cols: int, missing_width: int) -> str:
     """
     elements: List[str] = [
         format_name("File", max_name_cols, 0),
-        format_pct("% Stmts"),
-        format_pct("% Branch", PCT_COLS + 1),
-        format_pct("% Lines"),
+        format_percent("% Stmts"),
+        format_percent("% Branch", PCT_COLS + 1),
+        format_percent("% Lines"),
         format_name("Uncovered Line #s", missing_width, 0),
     ]
     return DELIM.join(elements) + " "
@@ -577,9 +577,9 @@ def table_row(
 
     elements: List[str] = [
         colorize_cell(format_name(name, max_name_cols, level), "statements"),
-        colorize_cell(format_pct(f"{mm['statements']:.2f}"), "statements"),
-        colorize_cell(format_pct("?" if not has_branch_coverage else f"{mm['branches']:.2f}", PCT_COLS + 1), "branches"),
-        colorize_cell(format_pct(f"{mm['lines']:.2f}"), "lines"),
+        colorize_cell(format_percent(f"{mm['statements']:.2f}"), "statements"),
+        colorize_cell(format_percent("?" if not has_branch_coverage else f"{mm['branches']:.2f}", PCT_COLS + 1), "branches"),
+        colorize_cell(format_percent(f"{mm['lines']:.2f}"), "lines"),
         colorize(format_name(node_missing(node), missing_width, 0), "medium" if mm["lines"] == 100 else "low"),
     ]
 
