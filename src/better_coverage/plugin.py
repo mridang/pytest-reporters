@@ -95,7 +95,7 @@ class MetricData:
     covered: int
     skipped: int
     pct: float
-    unit: str
+    unit: str = ""
 
 
 @dataclass
