@@ -233,6 +233,11 @@ class CoverageNode:
                 child.visit(visitor)
 
 
+def line_width(text: str) -> int:
+    """Width of a line of text."""
+    return len(text)
+
+
 def padding(num: int, ch: str = " ") -> str:
     """Generate padding string.
 
