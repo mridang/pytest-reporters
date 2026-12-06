@@ -49,9 +49,10 @@ class Watermark(Enum):
 
 
 T = TypeVar("T")
+U = TypeVar("U")
 
 
-class Pair(Generic[T]):
+class Pair(Generic[T, U]):
     """Two values of one type."""
 
     def __init__(self, first: T) -> None:
