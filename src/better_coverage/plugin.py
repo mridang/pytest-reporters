@@ -41,7 +41,7 @@ DELIM: str = " / "
 
 
 class Watermark(Enum):
-    """Colour band for a coverage percentage."""
+    """Colour band for a coverage percentage, from low to high."""
 
     LOW = "low"
     HIGH = "good"
