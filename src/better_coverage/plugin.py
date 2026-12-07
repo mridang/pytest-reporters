@@ -31,6 +31,8 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import pytest
 
+__all__ = ["pytest_terminal_summary"]
+
 NAME_COL: int = 4
 PCT_COLS: int = 7
 MISSING_COL: int = 17
