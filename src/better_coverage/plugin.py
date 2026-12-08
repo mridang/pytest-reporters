@@ -260,7 +260,7 @@ def format_name(name: str, max_cols: int, level: int) -> str:
 
 
 def format_pct(pct: Any, width: int = PCT_COLS) -> str:
-    """Format percentage value, right-aligned.
+    """Format a percentage value, right-aligned in a fixed-width column.
 
     Args:
         pct: Percentage value (number or string)
