@@ -686,31 +686,34 @@ def build_tree_from_coverage(cov: Any, base_dir: str) -> CoverageNode:
 
 # noinspection PyUnusedLocal
 @pytest.hookimpl(trylast=True)
-def pytest_terminal_summary(terminalreporter: Any, exitstatus: int) -> None:
+def pytest_terminal_summary(terminalreporter: Any, exitstatus: int) -> bool:
     """Pytest hook to print a Jest-style coverage report.
 
     Args:
         terminalreporter: Pytest terminal reporter
         exitstatus: Test exit status
+
+    Returns:
+        True when the report was written, False when there was nothing to report
     """
     config: Any = terminalreporter.config
     if not config.pluginmanager.hasplugin("_cov"):
-        return
+        return False
 
     plugin: Any = config.pluginmanager.getplugin("_cov")
 
     if not hasattr(plugin, "cov_controller") or not plugin.cov_controller:
-        return
+        return False
 
     cov: Any = plugin.cov_controller.cov
     if not cov:
-        return
+        return False
 
     data: Any = cov.get_data()
     files: List[str] = sorted(data.measured_files())
 
     if not files:
-        return
+        return False
 
     base_dir: str = os.path.commonpath(files) if files else os.getcwd()
 
@@ -729,3 +732,4 @@ def pytest_terminal_summary(terminalreporter: Any, exitstatus: int) -> None:
     terminalreporter.write("\n")
     for line in output.split("\n"):
         terminalreporter.write_line(line)
+    return True
