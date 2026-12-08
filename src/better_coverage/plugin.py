@@ -31,7 +31,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import pytest
 
-__all__ = ["pytest_terminal_summary"]
+__all__: List[str] = []
 
 NAME_COL: int = 4
 PCT_COLS: int = 7
