@@ -272,6 +272,35 @@ def format_pct(pct: Any, width: int = PCT_COLS) -> str:
     return fill(pct, width, True, 0)
 
 
+def _collapse_ranges(lines: List[int]) -> List[Any]:
+    """Group sorted line numbers into consecutive ranges.
+
+    Args:
+        lines: Sorted line numbers
+
+    Returns:
+        Single numbers, and "start-end" strings for runs of consecutive numbers
+    """
+    acum: List[List[int]] = []
+    for line_num in lines:
+        line_num = int(line_num)
+        if acum and line_num == acum[-1][-1] + 1:
+            if len(acum[-1]) == 1:
+                acum[-1].append(line_num)
+            else:
+                acum[-1][1] = line_num
+        else:
+            acum.append([line_num])
+
+    ranges: List[Any] = []
+    for range_item in acum:
+        if len(range_item) == 1:
+            ranges.append(range_item[0])
+        else:
+            ranges.append(f"{range_item[0]}-{range_item[1]}")
+    return ranges
+
+
 def node_missing(node: CoverageNode) -> str:  # noqa: C901
     """Calculate uncovered line ranges for a file.
 
@@ -305,33 +334,7 @@ def node_missing(node: CoverageNode) -> str:  # noqa: C901
     if not missing:
         return ""
 
-    missing_sorted = sorted(missing)
-
-    new_range: bool = True
-    acum: List[List[int]] = []
-
-    for line_num in missing_sorted:
-        line_num = int(line_num)
-        if new_range:
-            acum.append([line_num])
-            new_range = False
-        else:
-            if line_num == acum[-1][-1] + 1:
-                if len(acum[-1]) == 1:
-                    acum[-1].append(line_num)
-                else:
-                    acum[-1][1] = line_num
-            else:
-                acum.append([line_num])
-
-    ranges: List[Any] = []
-    for range_item in acum:
-        if len(range_item) == 1:
-            ranges.append(range_item[0])
-        else:
-            ranges.append(f"{range_item[0]}-{range_item[1]}")
-
-    return ",".join(str(r) for r in ranges)
+    return ",".join(str(r) for r in _collapse_ranges(sorted(missing)))
 
 
 def node_name(node: CoverageNode) -> str:
