@@ -689,7 +689,7 @@ def build_tree_from_coverage(cov: Any, base_dir: str) -> CoverageNode:
 
 # noinspection PyUnusedLocal
 @pytest.hookimpl(trylast=True)
-def pytest_terminal_summary(terminalreporter: Any, exitstatus: int) -> bool:
+def pytest_terminal_summary(terminalreporter: Any, exitstatus: pytest.ExitCode) -> bool:
     """Pytest hook to print a Jest-style coverage report.
 
     Args:
