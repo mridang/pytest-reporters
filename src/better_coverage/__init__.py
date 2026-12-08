@@ -40,3 +40,14 @@ All files    |   62.50 |        ? |   62.50 |
 The only public API is the hook in `better_coverage.plugin`, which pytest
 calls for you.
 """
+
+from importlib.metadata import version as _distribution_version
+
+
+def version() -> str:
+    """Return the installed version of better-coverage.
+
+    Returns:
+        Version string from the package metadata
+    """
+    return _distribution_version("better-coverage")
