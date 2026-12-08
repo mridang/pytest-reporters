@@ -37,7 +37,7 @@ All files    |   62.50 |        ? |   62.50 |
 -------------|---------|----------|---------|-------------------
 ```
 
-The only public API is the hook in `better_coverage.plugin`, which pytest
+The only public API is the hook in `better_coverage.reporter`, which pytest
 calls for you.
 """
 

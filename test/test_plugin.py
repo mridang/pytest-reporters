@@ -1,6 +1,6 @@
 """Tests for better_coverage plugin."""
 
-from better_coverage.plugin import (
+from better_coverage.reporter import (
     CoverageNode,
     CoverageSummary,
     MetricData,

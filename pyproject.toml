@@ -28,7 +28,7 @@ documentation = "https://github.com/mridang/pytest-reporters"
 "Bug Tracker" = "https://github.com/mridang/pytest-reporters/issues"
 
 [project.entry-points.pytest11]
-better_coverage = "better_coverage.plugin"
+better_coverage = "better_coverage.reporter"
 
 [dependency-groups]
 dev = [
