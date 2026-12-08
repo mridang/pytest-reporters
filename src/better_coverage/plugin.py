@@ -349,6 +349,18 @@ def node_name(node: CoverageNode) -> str:
     return node.get_relative_name() or "All files"
 
 
+def null_depth_for(_: CoverageNode) -> int:
+    """Return zero depth (used for missing line calculations).
+
+    Args:
+        _: Coverage node
+
+    Returns:
+        Always 0
+    """
+    return 0
+
+
 def depth_for(node: CoverageNode) -> int:
     """Calculate node depth by counting parents.
 
@@ -364,18 +376,6 @@ def depth_for(node: CoverageNode) -> int:
         ret += 1
         current = current.get_parent()
     return ret
-
-
-def null_depth_for(_: CoverageNode) -> int:
-    """Return zero depth (used for missing line calculations).
-
-    Args:
-        _: Coverage node
-
-    Returns:
-        Always 0
-    """
-    return 0
 
 
 def find_width(
