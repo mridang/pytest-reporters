@@ -197,7 +197,7 @@ class CoverageNode:
 
 
 def padding(num: int, ch: str = " ") -> str:
-    """Generate padding string.
+    """Generate a padding string made of one repeated character.
 
     Args:
         num: Number of characters
