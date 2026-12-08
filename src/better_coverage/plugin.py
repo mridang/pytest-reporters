@@ -686,14 +686,14 @@ def build_tree_from_coverage(cov: Any, base_dir: str) -> CoverageNode:
 
 # noinspection PyUnusedLocal
 @pytest.hookimpl(trylast=True)
-def pytest_terminal_summary(terminalreporter: Any, exitstatus: int, config: Any) -> None:
+def pytest_terminal_summary(terminalreporter: Any, exitstatus: int) -> None:
     """Pytest hook to print a Jest-style coverage report.
 
     Args:
         terminalreporter: Pytest terminal reporter
         exitstatus: Test exit status
-        config: Pytest config object
     """
+    config: Any = terminalreporter.config
     if not config.pluginmanager.hasplugin("_cov"):
         return
 
