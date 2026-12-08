@@ -409,20 +409,21 @@ def find_width(
     return last[0]
 
 
-def make_line(name_width: int, missing_width: int) -> str:
+def make_line(name_width: int, missing_width: int, fill_char: str = "-") -> str:
     """Create a horizontal separator line.
 
     Args:
         name_width: Width of name column
         missing_width: Width of uncovered lines column
+        fill_char: Character used for the separator line
 
     Returns:
         Separator line string
     """
-    name: str = padding(name_width, "-")
-    pct: str = padding(PCT_COLS, "-")
-    elements: List[str] = [name, pct, padding(PCT_COLS + 1, "-"), pct, padding(missing_width, "-")]
-    return DELIM.replace(" ", "-").join(elements) + "-"
+    name: str = padding(name_width, fill_char)
+    pct: str = padding(PCT_COLS, fill_char)
+    elements: List[str] = [name, pct, padding(PCT_COLS + 1, fill_char), pct, padding(missing_width, fill_char)]
+    return DELIM.replace(" ", fill_char).join(elements) + fill_char
 
 
 def table_header(max_name_cols: int, missing_width: int) -> str:
