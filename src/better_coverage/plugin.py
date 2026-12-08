@@ -338,7 +338,7 @@ def node_missing(node: CoverageNode) -> str:  # noqa: C901
 
 
 def node_name(node: CoverageNode) -> str:
-    """Get display name for node.
+    """Get the name shown for a coverage node in the table.
 
     Args:
         node: Coverage node
