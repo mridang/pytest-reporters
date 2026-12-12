@@ -525,5 +525,5 @@ class LogXML:
             f.write('<?xml version="1.0" encoding="utf-8"?>')
             f.write(ET.tostring(root, encoding="unicode"))
 
-    def pytest_terminal_summary(self, terminalreporter: TerminalReporter) -> None:
+    def pytest_terminal_summary_table(self, terminalreporter: TerminalReporter) -> None:
         terminalreporter.write_sep("-", f"generated xml files in: {self.output_dir}")

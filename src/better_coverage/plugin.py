@@ -31,7 +31,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import pytest
 
-__all__ = ["pytest_terminal_summary"]
+__all__ = ["pytest_terminal_summary_table"]
 
 NAME_COL: int = 4
 PCT_COLS: int = 7
@@ -686,7 +686,7 @@ def build_tree_from_coverage(cov: Any, base_dir: str) -> CoverageNode:
 
 # noinspection PyUnusedLocal
 @pytest.hookimpl(trylast=True)
-def pytest_terminal_summary(terminalreporter: Any, exitstatus: int, config: Any) -> None:
+def pytest_terminal_summary_table(terminalreporter: Any, exitstatus: int, config: Any) -> None:
     """Pytest hook to print a Jest-style coverage report.
 
     Args:
