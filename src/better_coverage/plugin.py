@@ -196,7 +196,7 @@ class CoverageNode:
                 child.visit(visitor)
 
 
-def padding(num: int, ch: str = " ") -> str:
+def pad(num: int, ch: str = " ") -> str:
     """Generate padding string.
 
     Args:
@@ -226,14 +226,14 @@ def fill(text: Any, width: int, right: bool = False, tabs: int = 0) -> str:
     text = str(text)
     leading_spaces: int = tabs * TAB_SIZE
     remaining: int = width - leading_spaces
-    leader: str = padding(leading_spaces)
+    leader: str = pad(leading_spaces)
     fmt_str: str = ""
 
     if remaining > 0:
         strlen: int = len(text)
 
         if remaining >= strlen:
-            fill_str: str = padding(remaining - strlen)
+            fill_str: str = pad(remaining - strlen)
         else:
             fill_str = "..."
             length: int = remaining - len(fill_str)
@@ -416,9 +416,9 @@ def make_line(name_width: int, missing_width: int) -> str:
     Returns:
         Separator line string
     """
-    name: str = padding(name_width, "-")
-    pct: str = padding(PCT_COLS, "-")
-    elements: List[str] = [name, pct, padding(PCT_COLS + 1, "-"), pct, padding(missing_width, "-")]
+    name: str = pad(name_width, "-")
+    pct: str = pad(PCT_COLS, "-")
+    elements: List[str] = [name, pct, pad(PCT_COLS + 1, "-"), pct, pad(missing_width, "-")]
     return DELIM.replace(" ", "-").join(elements) + "-"
 
 

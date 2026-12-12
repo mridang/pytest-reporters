@@ -9,7 +9,7 @@ from better_coverage.plugin import (
     format_pct,
     make_line,
     node_missing,
-    padding,
+    pad,
     table_header,
 )
 
@@ -19,14 +19,14 @@ class TestPadding:
 
     def test_padding_with_spaces(self) -> None:
         """Test padding generates correct number of spaces."""
-        assert padding(5) == "     "
-        assert padding(0) == ""
-        assert padding(1) == " "
+        assert pad(5) == "     "
+        assert pad(0) == ""
+        assert pad(1) == " "
 
     def test_padding_with_custom_char(self) -> None:
         """Test padding with custom character."""
-        assert padding(3, "-") == "---"
-        assert padding(5, "*") == "*****"
+        assert pad(3, "-") == "---"
+        assert pad(5, "*") == "*****"
 
 
 class TestFill:
