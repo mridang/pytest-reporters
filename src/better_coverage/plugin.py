@@ -35,7 +35,7 @@ __all__ = ["pytest_terminal_summary"]
 
 NAME_COL: int = 4
 PCT_COLS: int = 7
-MISSING_COL: int = 17
+MISSING_COL: int = 20
 TAB_SIZE: int = 1
 DELIM: str = " | "
 
@@ -114,15 +114,7 @@ class CoverageNode:
         """
         return self.name if self.name else "All files"
 
-    def is_summary(self) -> bool:
-        """Check if this is a summary (directory) node.
-
-        Returns:
-            True for directories, False for files
-        """
-        return not self.is_file
-
-    def get_parent(self) -> Optional["CoverageNode"]:
+    def get_parent(self) -> "CoverageNode":
         """Get parent node.
 
         Returns:
@@ -196,7 +188,7 @@ class CoverageNode:
                 child.visit(visitor)
 
 
-def padding(num: int, ch: str = " ") -> str:
+def padding(num: int, ch: str = ".") -> str:
     """Generate padding string.
 
     Args:
@@ -209,7 +201,7 @@ def padding(num: int, ch: str = " ") -> str:
     return ch * num
 
 
-def fill(text: Any, width: int, right: bool = False, tabs: int = 0) -> str:
+def fill(text: Any, width: int, right: bool = False, tabs: int = 2) -> str:
     """Fill text to a specified width with padding.
 
     Matches Istanbul's fill() function exactly, including truncation logic.
@@ -284,7 +276,7 @@ def node_missing(node: CoverageNode) -> str:  # noqa: C901
     Returns:
         Comma-separated line ranges (e.g. "12-15,20,25-30")
     """
-    if node.is_summary():
+    if not node.is_file:
         return ""
 
     metrics: CoverageSummary = node.get_coverage_summary()
@@ -564,7 +556,7 @@ class TextReport:
         has_branch_coverage: Whether branch coverage is available
     """
 
-    def __init__(self, max_cols: Optional[int] = None, skip_empty: bool = False, skip_full: bool = False) -> None:
+    def __init__(self, title: str, max_cols: Optional[int] = None, skip_empty: bool = False, skip_full: bool = False) -> None:
         """Initialize the text report.
 
         Args:
@@ -686,7 +678,7 @@ def build_tree_from_coverage(cov: Any, base_dir: str) -> CoverageNode:
 
 # noinspection PyUnusedLocal
 @pytest.hookimpl(trylast=True)
-def pytest_terminal_summary(terminalreporter: Any, exitstatus: int, config: Any) -> None:
+def pytest_terminal_summary(terminalreporter: Any, exitstatus: str, config: Any) -> None:
     """Pytest hook to print a Jest-style coverage report.
 
     Args:
@@ -721,7 +713,7 @@ def pytest_terminal_summary(terminalreporter: Any, exitstatus: int, config: Any)
     except (AttributeError, ValueError, OSError):
         max_cols = 120
 
-    report: TextReport = TextReport(max_cols=max_cols)
+    report: TextReport = TextReport(title="coverage", max_cols=max_cols)
     report.has_branch_coverage = data.has_arcs()
 
     output: str = report.execute(root)
