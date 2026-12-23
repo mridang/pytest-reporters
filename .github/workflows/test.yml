@@ -35,7 +35,7 @@ jobs:
 
       - name: Generate coverage report
         if: always()
-        uses: mridang/action-test-reporter@v3
+        uses: mridang/action-test-reporter@spike/annotations-bundle
         with:
           results-path: 'build/reports/junit.xml'
           coverage-path: 'build/coverage/clover.xml'
