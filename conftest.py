@@ -30,6 +30,30 @@ DEFAULT_REPORT_DIR = "build/reports"
 xml_key = StashKey["LogXML"]()
 
 
+def report_line(report: TestReport) -> int | None:
+    """
+    Pick the line of the test file that a report points at, counted from 1.
+
+    For a failure this is the last traceback entry inside the test file, so a
+    failure raised by a helper points at the line that called it. Otherwise it
+    is the line where the test starts, which pytest counts from 0.
+
+    :param report: The report of one test phase.
+    :return: The line number, or None when pytest gives no location.
+    """
+    path, start = report.location[0], report.location[1]
+    traceback = getattr(report.longrepr, "reprtraceback", None)
+    places = [getattr(entry, "reprfileloc", None) for entry in getattr(traceback, "reprentries", [])]
+    lines = [
+        place.lineno
+        for place in places
+        if place is not None and os.path.abspath(str(place.path)).replace(os.sep, "/").endswith("/" + path)
+    ]
+    if lines:
+        return lines[-1]
+    return None if start is None else start + 1
+
+
 # noinspection PyUnresolvedReferences
 class _NodeReporter:
     def __init__(self, nodeid: str | TestReport, xml: LogXML) -> None:
@@ -71,8 +95,9 @@ class _NodeReporter:
             "name": bin_xml_escape(names[-1]),
             "file": testreport.location[0],
         }
-        if testreport.location[1] is not None:
-            attrs["line"] = str(testreport.location[1])
+        line = report_line(testreport)
+        if line is not None:
+            attrs["line"] = str(line)
         if hasattr(testreport, "url"):
             attrs["url"] = testreport.url
         self.attrs = attrs
