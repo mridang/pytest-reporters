@@ -140,9 +140,9 @@ class CoverageNode:
             Coverage summary with statement, branch, and line metrics
         """
         if self.is_file and self.file_data:
-            fname, executed, excluded, missing, _ = self.file_data
-            total: int = len(executed) + len(missing)
-            covered: int = len(executed)
+            _, statements, _, missing, _ = self.file_data
+            total: int = len(statements)
+            covered: int = total - len(missing)
             pct: float = (covered / total * 100) if total > 0 else 100.0
 
             return CoverageSummary(
@@ -297,7 +297,7 @@ def node_missing(node: CoverageNode) -> str:  # noqa: C901
     if not file_data:
         return ""
 
-    fname, executed, excluded, missing, _ = file_data
+    _, _, _, missing, _ = file_data
 
     if lines_pct == 100:
         return ""

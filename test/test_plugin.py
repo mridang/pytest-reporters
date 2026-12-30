@@ -1,5 +1,9 @@
 """Tests for better_coverage plugin."""
 
+from pathlib import Path
+
+from coverage import Coverage
+
 from better_coverage.plugin import (
     CoverageNode,
     CoverageSummary,
@@ -114,7 +118,7 @@ class TestNodeMissing:
         """Test a single missing line."""
         node = CoverageNode("test.py")
         node.is_file = True
-        node.file_data = ("test.py", [1, 2, 4, 5], [], [3], "")
+        node.file_data = ("test.py", [1, 2, 3, 4, 5], [], [3], "3")
         result = node_missing(node)
         assert result == "3"
 
@@ -122,7 +126,7 @@ class TestNodeMissing:
         """Test consecutive missing lines become range."""
         node = CoverageNode("test.py")
         node.is_file = True
-        node.file_data = ("test.py", [1, 2, 8, 9], [], [3, 4, 5, 6, 7], "")
+        node.file_data = ("test.py", list(range(1, 10)), [], [3, 4, 5, 6, 7], "3-7")
         result = node_missing(node)
         assert result == "3-7"
 
@@ -130,7 +134,7 @@ class TestNodeMissing:
         """Test multiple ranges separated by commas."""
         node = CoverageNode("test.py")
         node.is_file = True
-        node.file_data = ("test.py", [1, 5, 6, 10], [], [2, 3, 4, 7, 8, 9], "")
+        node.file_data = ("test.py", list(range(1, 11)), [], [2, 3, 4, 7, 8, 9], "2-4, 7-9")
         result = node_missing(node)
         assert result == "2-4,7-9"
 
@@ -138,7 +142,7 @@ class TestNodeMissing:
         """Test a mix of ranges and single lines."""
         node = CoverageNode("test.py")
         node.is_file = True
-        node.file_data = ("test.py", [1, 3, 5, 9], [], [2, 4, 6, 7, 8], "")
+        node.file_data = ("test.py", list(range(1, 10)), [], [2, 4, 6, 7, 8], "2, 4, 6-8")
         result = node_missing(node)
         assert result == "2,4,6-8"
 
@@ -181,12 +185,26 @@ class TestCoverageNode:
         """Test coverage summary calculation for files."""
         node = CoverageNode("test.py")
         node.is_file = True
-        node.file_data = ("test.py", [1, 2, 3], [], [4, 5], "")
+        node.file_data = ("test.py", [1, 2, 3, 4, 5], [], [4, 5], "4-5")
 
         summary = node.get_coverage_summary()
         assert summary.statements.total == 5
         assert summary.statements.covered == 3
         assert summary.statements.pct == 60.0
+        assert summary.lines == summary.statements
+
+    def test_get_coverage_summary_for_unexecuted_file(self, tmp_path: Path) -> None:
+        """An unimported module has executable statements but none covered."""
+        source = tmp_path / "ops.py"
+        source.write_text("def mul(a, b):\n    return a * b\n", encoding="utf-8")
+        node = CoverageNode(source.name)
+        node.is_file = True
+        node.file_data = Coverage(data_file=None).analysis2(str(source))
+
+        summary = node.get_coverage_summary()
+        assert summary.statements == MetricData(total=2, covered=0, skipped=0, pct=0.0)
+        assert summary.lines == summary.statements
+        assert node_missing(node) == "1-2"
 
     def test_get_coverage_summary_aggregates_children(self) -> None:
         """Test coverage summary aggregates from children."""
@@ -194,11 +212,11 @@ class TestCoverageNode:
 
         child1 = CoverageNode("test1.py", root)
         child1.is_file = True
-        child1.file_data = ("test1.py", [1, 2], [], [3], "")
+        child1.file_data = ("test1.py", [1, 2, 3], [], [3], "3")
 
         child2 = CoverageNode("test2.py", root)
         child2.is_file = True
-        child2.file_data = ("test2.py", [1, 2, 3], [], [4, 5], "")
+        child2.file_data = ("test2.py", [1, 2, 3, 4, 5], [], [4, 5], "4-5")
 
         root.children = {"test1.py": child1, "test2.py": child2}
 
@@ -206,6 +224,7 @@ class TestCoverageNode:
         assert summary.statements.total == 8
         assert summary.statements.covered == 5
         assert summary.statements.pct == 62.5
+        assert summary.lines == summary.statements
 
 
 class TestMakeLine:
